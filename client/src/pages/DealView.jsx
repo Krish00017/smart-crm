@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -20,10 +21,12 @@ import {
   Trophy,
   XCircle,
   RefreshCw,
-  ArrowRight
+  ArrowRight,
+  MessageCircle
 } from 'lucide-react';
 import { dealsApi, stagesApi } from '../services/api';
 import { formatCurrency, formatDate, formatRelativeDate, formatPhone } from '../utils/format';
+import WhatsAppComposer from '../components/WhatsAppComposer';
 import toast from 'react-hot-toast';
 import clsx from 'clsx';
 
@@ -31,6 +34,7 @@ export default function DealView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [showWhatsAppComposer, setShowWhatsAppComposer] = useState(false);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['deal', id],
@@ -239,15 +243,13 @@ export default function DealView() {
                 </a>
               )}
               {deal.phone && (
-                <a
-                  href={`https://wa.me/${deal.phone.replace(/\D/g, '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary btn-sm"
+                <button
+                  onClick={() => setShowWhatsAppComposer(true)}
+                  className="btn btn-secondary btn-sm bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
                 >
-                  <MessageSquare size={16} className="mr-1" />
+                  <MessageCircle size={16} className="mr-1" />
                   WhatsApp
-                </a>
+                </button>
               )}
               <button className="btn btn-secondary btn-sm">
                 <Plus size={16} className="mr-1" />
@@ -397,6 +399,14 @@ export default function DealView() {
           )}
         </div>
       </div>
+
+      {/* WhatsApp Composer Modal */}
+      <WhatsAppComposer
+        isOpen={showWhatsAppComposer}
+        onClose={() => setShowWhatsAppComposer(false)}
+        deal={deal}
+        initialPhone={deal.phone || deal.mobile}
+      />
     </div>
   );
 }

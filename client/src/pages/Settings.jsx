@@ -8,7 +8,8 @@ import {
   Star,
   Mail,
   Inbox,
-  User
+  User,
+  MessageCircle
 } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -22,6 +23,7 @@ import ScoringSettings from './settings/ScoringSettings';
 import EmailSettings from './settings/EmailSettings';
 import LeadCaptureSettings from './settings/LeadCaptureSettings';
 import ProfileSettings from './settings/ProfileSettings';
+import WhatsAppSettings from './settings/WhatsAppSettings';
 
 const settingsNav = [
   { name: 'Profile', href: '/settings/profile', icon: User },
@@ -32,6 +34,7 @@ const settingsNav = [
   { name: 'Automation', href: '/settings/automation', icon: Zap },
   { name: 'Lead Scoring', href: '/settings/scoring', icon: Star },
   { name: 'Email Config', href: '/settings/email', icon: Mail },
+  { name: 'WhatsApp', href: '/settings/whatsapp', icon: MessageCircle },
   { name: 'Lead Capture', href: '/settings/lead-capture', icon: Inbox }
 ];
 
@@ -77,6 +80,7 @@ export default function Settings() {
           <Route path="automation" element={<AutomationSettings />} />
           <Route path="scoring" element={<ScoringSettings />} />
           <Route path="email" element={<EmailSettings />} />
+          <Route path="whatsapp" element={<WhatsAppSettings />} />
           <Route path="lead-capture" element={<LeadCaptureSettings />} />
         </Routes>
       </div>

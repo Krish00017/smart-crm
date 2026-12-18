@@ -239,4 +239,18 @@ export const uploadApi = {
   }
 };
 
+// WhatsApp
+export const whatsappApi = {
+  getStatus: () => api.get('/whatsapp/status'),
+  connect: () => api.post('/whatsapp/connect'),
+  disconnect: () => api.post('/whatsapp/disconnect'),
+  send: (data) => api.post('/whatsapp/send', data),
+  sendTemplate: (data) => api.post('/whatsapp/send-template', data),
+  getMessages: (params) => api.get('/whatsapp/messages', { params }),
+  getDealMessages: (dealId) => api.get(`/whatsapp/messages/deal/${dealId}`),
+  checkNumber: (phone) => api.post('/whatsapp/check-number', { phone }),
+  getTemplates: () => api.get('/whatsapp/templates'),
+  getLog: () => api.get('/whatsapp/log')
+};
+
 export default api;

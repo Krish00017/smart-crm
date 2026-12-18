@@ -32,5 +32,8 @@ uploads/*
 # MongoDB
 data/
 
+# WhatsApp auth (sensitive)
+server/data/
+
 # Coverage
 coverage/

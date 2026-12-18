@@ -27,6 +27,7 @@ const reportsRoutes = require('./routes/reports');
 const myDayRoutes = require('./routes/myDay');
 const emailRoutes = require('./routes/email');
 const uploadRoutes = require('./routes/upload');
+const whatsappRoutes = require('./routes/whatsapp');
 
 const app = express();
 const server = http.createServer(app);
@@ -82,6 +83,7 @@ app.use('/api/reports', reportsRoutes);
 app.use('/api/my-day', myDayRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/whatsapp', whatsappRoutes);
 
 // Socket.IO connection handling
 io.on('connection', (socket) => {

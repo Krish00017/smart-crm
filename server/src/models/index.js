@@ -16,5 +16,6 @@ module.exports = {
   LeadChannel: require('./LeadChannel'),
   Timeline: require('./Timeline'),
   EmailConfig: require('./EmailConfig'),
-  SentEmail: require('./SentEmail')
+  SentEmail: require('./SentEmail'),
+  WhatsAppMessage: require('./WhatsAppMessage')
 };

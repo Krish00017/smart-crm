@@ -60,6 +60,16 @@ const templateSchema = new mongoose.Schema({
     default: true
   },
   
+  // Usage tracking
+  usageCount: {
+    type: Number,
+    default: 0
+  },
+  
+  lastUsedAt: {
+    type: Date
+  },
+  
   // Created by
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,
